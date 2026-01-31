@@ -1,0 +1,86 @@
+/* Real-time Tactical Map Styles */
+
+.soldier-marker {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.soldier-marker:hover {
+  transform: scale(1.1);
+  z-index: 1000;
+}
+
+.soldier-marker .pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Map overlay styles */
+.mapboxgl-map {
+  font-family: 'Inter', sans-serif;
+}
+
+.mapboxgl-ctrl-group {
+  background: rgba(30, 30, 40, 0.9);
+  border: 1px solid rgba(80, 80, 100, 0.3);
+}
+
+.mapboxgl-ctrl-group button {
+  background: transparent;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(80, 80, 100, 0.3);
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background: rgba(60, 60, 80, 0.7);
+}
+
+/* Custom marker animations */
+.marker-transition {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.marker-blink {
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Status indicator styles */
+.status-indicator {
+  position: relative;
+}
+
+.status-indicator::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid #1a202c;
+}
+
+.status-normal::after {
+  background: #10b981;
+}
+
+.status-injured::after {
+  background: #f59e0b;
+}
+
+.status-critical::after {
+  background: #ef4444;
+}
